@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:api": "tsx --test tests/api/*.test.ts"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-build-classic": "^40.1.0",
@@ -156,7 +157,8 @@
     "@types/firebase": "^2.4.32",
     "@types/node": "^20.10.0",
     "@types/react": "18.2.38",
-    "eslint": "8.57.0"
+    "eslint": "8.57.0",
+    "tsx": "^4.23.16"
   },
   "overrides": {
     "next-mdx-remote": "^6.0.0"
