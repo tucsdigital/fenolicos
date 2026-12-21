@@ -21,7 +21,7 @@ Fenólicos &amp; Maderas</a>
 <section class="intro">
 <div class="eyebrow">Documentación técnica · <span id="version">v1</span></div>
 <h1>API de catálogo y precios</h1>
-<p>Fichas técnicas, precios por pieza y cotizaciones de cortes a medida.</p>
+<p>Fichas técnicas, precios por pieza y cortes a medida para todo el catálogo de Fenólicos &amp; Maderas.</p>
 <div class="facts">Acceso público <b>·</b> REST / JSON <b>·</b> Pesos argentinos</div>
 </section>
 <div class="host"><span>Entorno de conexión</span><code id="base"></code></div>
@@ -36,7 +36,7 @@ Fenólicos &amp; Maderas</a>
 <section>
 <form id="request">
 <h3 id="fields-title">Parámetros</h3>
-<p id="sample-note" hidden>FEN-18 es un código de ejemplo. Para ejecutar la cotización, la referencia debe figurar en el <a href="#/get/productos">catálogo publicado</a> y admitir cortes.</p>
+<p id="sample-note" hidden>FEN-18 es un código de ejemplo. Para cotizar un corte, la referencia debe figurar en el <a href="#/get/productos">catálogo general</a> y admitir medidas personalizadas.</p>
 <div id="fields"></div>
 <button id="run" type="submit">Ejecutar solicitud →</button>
 </form>
@@ -54,7 +54,7 @@ Fenólicos &amp; Maderas</a>
 <pre id="curl"></pre></div>
 <div class="panel"><div class="panelhead"><span id="status" aria-live="polite"></span><button id="reset" hidden>Ver ejemplo</button><button data-copy="output">Copiar</button></div>
 <pre id="output" tabindex="0"></pre></div>
-<small>Los ejemplos usan datos ilustrativos. Las solicitudes se ejecutan sobre el catálogo publicado.</small>
+<small>Los ejemplos son ilustrativos. Las solicitudes consultan el catálogo general. La inclusión de una referencia no garantiza disponibilidad para la venta.</small>
 </section>
 </div></div></article>
 </main></div>

@@ -6,22 +6,30 @@ import { OPTIONS } from "../../lib/api/http";
 import { GET as especificacion } from "../../app/api/docs/openapi/route";
 
 const placa = {
-  estadoTienda: "Activo", nombre: "Fenólico", codigo: "FEN-18", categoria: "Maderas",
+  estado: "Inactivo", estadoTienda: "Inactivo", nombre: "Fenólico", codigo: "FEN-18", categoria: "Maderas",
   subCategoria: "Placas", unidadMedida: "M²", largo: 2440, ancho: 1220, espesor: 18,
   unidadDimensiones: "mm", permitePersonalizacion: true, precioPorM2: 20000,
   costo: 999, proveedor: "privado", precioVenta: 123,
 };
-const fen = producto("p1", placa)!;
-const fijo = producto("p2", { estadoTienda: "Activo", codigo: "A", nombre: "Clavo", precioVenta: 1.25, valorVenta: 22 })!;
+const fen = producto("p1", placa);
+const fijo = producto("p2", { codigo: "A", nombre: "Clavo", precioVenta: 1.25, valorVenta: 22 });
 const api = controladores(async () => catalogo([fen, fijo]));
 const request = (query = "") => new Request("https://example.org/" + query);
 const post = (items: unknown[]) => api.cotizaciones(new Request("https://example.org/", {
   method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items }),
 }));
 
-test("solo publica activos y excluye campos internos", async () => {
-  assert.equal(producto("x", { ...placa, estadoTienda: "Inactivo" }), null);
-  assert.equal(producto("x", {}), null);
+test("incluye productos activos, inactivos y sin estado en el catálogo general", async () => {
+  const activo = producto("p3", { estado: "Activo", estadoTienda: "Activo", nombre: "Tabla" });
+  const general = catalogo([fen, fijo, activo]);
+  assert.deepEqual(general.listar({}).items.map(p => p.id), ["p2", "p1", "p3"]);
+  assert.deepEqual(general.categorias()[0].subcategorias, ["Placas"]);
+  assert.deepEqual(general.unidades(), ["M2"]);
+  const precio = await api.precio(request(), { params: { id: fen.datos.id } });
+  assert.equal((await precio.json()).data.importe, 59536);
+});
+
+test("permite buscar por código sin exponer campos internos", async () => {
   const respuesta = await api.codigo(request(), { params: { codigo: "FEN-18" } });
   assert.equal(respuesta.headers.get("access-control-allow-origin"), "*");
   assert.equal(OPTIONS().status, 204);

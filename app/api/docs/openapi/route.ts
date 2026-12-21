@@ -30,13 +30,13 @@ const solicitud = {
     example: { items: [corte] },
   } },
 };
-// Ejemplos reproducibles, independientes del catálogo publicado.
+// Ejemplos reproducibles, independientes del catálogo real.
 const placa = producto("placa-18", {
-  estadoTienda: "Activo", nombre: "Fenólico de 18 mm", codigo: "FEN-18",
+  nombre: "Fenólico de 18 mm", codigo: "FEN-18",
   categoria: "Maderas", subcategoria: "Placas", tipoMaterial: "Pino",
   descripcion: "Placa de 2440 × 1220 mm", largo: 2440, ancho: 1220, espesor: 18,
   unidadDimensiones: "mm", unidadMedida: "M2", precioPorM2: 20000, permitePersonalizacion: true,
-})!;
+});
 const muestra = catalogo([placa]);
 const categoria = muestra.categorias()[0];
 const ejemplos: Record<string, unknown> = {
@@ -87,11 +87,11 @@ export function GET() {
     openapi: "3.0.3",
     info: {
       title: "Fenólicos & Maderas · API de catálogo y precios", version: "1.0.0",
-      description: "Catálogo público de Fenólicos & Maderas. La API permite consultar fichas técnicas y cotizar piezas enteras o cortes a medida en pesos argentinos.",
+      description: "Catálogo general de Fenólicos & Maderas. La consulta de fichas técnicas, precios y cotizaciones abarca todas las referencias registradas, independientemente de su publicación en tienda.",
     },
     servers: [{ url: "/api/v1" }],
     paths: {
-      ...get("/productos", "Catálogo", "Listado de productos", "Devuelve los productos publicados en tienda. Los filtros se combinan y se aplican antes de la paginación. Cada ficha incluye el precio de una pieza en sus medidas originales.", {
+      ...get("/productos", "Catálogo", "Listado de productos", "Incluye todos los productos registrados, incluso los inactivos y los que no figuran en la tienda. Los filtros se aplican antes de la paginación. Cada página contiene 20 fichas por defecto y admite hasta 100.", {
         buscar: texto, codigo: texto, categoria: texto, subcategoria: texto, unidadMedida: texto,
         espesor: numero, precioMin: numero, precioMax: numero,
         pagina: { type: "integer", minimum: 1, maximum: 100000, default: 1 },
@@ -100,9 +100,9 @@ export function GET() {
       }),
       ...get("/productos/{id}", "Catálogo", "Ficha técnica", "Reúne la descripción, el material, las dimensiones y el precio de catálogo. Un precio nulo indica que faltan datos para calcular el importe."),
       ...get("/productos/codigo/{codigo}", "Catálogo", "Consulta por código", "Localiza una referencia comercial por coincidencia exacta. Si el código corresponde a varias fichas, la API devuelve 409. En ese caso, la consulta requiere el ID del producto."),
-      ...get("/categorias", "Catálogo", "Categorías", "Agrupa las referencias publicadas por categoría e incluye sus subcategorías. El nombre de cada categoría funciona como identificador."),
+      ...get("/categorias", "Catálogo", "Categorías", "Agrupa las referencias del catálogo general por categoría e incluye sus subcategorías. El nombre de cada categoría funciona como identificador."),
       ...get("/categorias/{id}", "Catálogo", "Detalle de categoría", "Devuelve el nombre y las subcategorías de una familia de productos."),
-      ...get("/categorias/{id}/subcategorias", "Catálogo", "Subcategorías", "Enumera las subcategorías con productos publicados dentro de la categoría seleccionada."),
+      ...get("/categorias/{id}/subcategorias", "Catálogo", "Subcategorías", "Enumera las subcategorías de los productos registrados en la categoría seleccionada."),
       ...get("/productos/{id}/medidas", "Dimensiones", "Medidas y cortes", "La ficha conserva la unidad de cada eje y sus equivalencias disponibles en milímetros. El campo permitePersonalizacion indica si se admiten cortes."),
       ...get("/unidades-medida", "Dimensiones", "Unidades de medida", "Distingue las unidades de venta del catálogo de las unidades admitidas para los cortes: milímetros (mm), centímetros (cm), metros (m) y pulgadas (in)."),
       ...get("/productos/{id}/precio", "Precios", "Precio por cantidad", "Calcula el importe de piezas enteras con las medidas de catálogo. El resultado detalla la tarifa, el factor de conversión y el precio unitario.", { cantidad }),

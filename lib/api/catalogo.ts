@@ -8,7 +8,6 @@ const unicos = (valores: string[]) => Array.from(new Set(valores.filter(Boolean)
 
 // Lista explícita de campos públicos. Nunca serializar el documento de Firestore.
 export function producto(id: string, p: Record<string, unknown>) {
-  if (p.estadoTienda !== "Activo") return null;
   const unidadMedida = texto(p.unidadMedida).toUpperCase().replace("²", "2");
   const { medidas, calcular } = prepararPrecio(p, unidadMedida);
   const precio = calcular(1);
@@ -23,7 +22,7 @@ export function producto(id: string, p: Record<string, unknown>) {
   return { datos, calcular };
 }
 
-type Producto = NonNullable<ReturnType<typeof producto>>;
+type Producto = ReturnType<typeof producto>;
 export function catalogo(productos: Producto[]) {
   const lista = productos.map(p => p.datos);
   function obtener(ref: { id?: string; codigo?: string }) {
