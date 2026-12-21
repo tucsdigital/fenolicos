@@ -1,0 +1,9 @@
+{
+  "empresa": "empresa-demo",
+  "total": 3,
+  "productos": [
+    {"id":"placa-a","datos":{"estado":"Activo","estadoTienda":"Inactivo","codigo":"1005","nombre":"Film Negro RIV1","categoria":"Maderas","subcategoria":"Placas","largo":2440,"ancho":1220,"espesor":18,"unidadMedida":"Unidad","precioVenta":55900,"stock":80,"stockActualizadoEl":"2026-01-01T00:00:00Z"}},
+    {"id":"placa-b","datos":{"estado":"Activo","codigo":"1005","nombre":"Film Negro RIV2","categoria":"Fenólicos","largo":1220,"ancho":2440,"espesor":18,"unidadMedida":"Unidad","precioVenta":54900}},
+    {"id":"revision","datos":{"estado":"Activo","codigo":"001","nombre":"Fenólico eucaliptus C+C+","categoria":"Placas","unidadMedida":"Unidad","precioVenta":1}}
+  ]
+}

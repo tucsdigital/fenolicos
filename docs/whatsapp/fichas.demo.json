@@ -1,0 +1,30 @@
+{
+  "empresa": "empresa-demo",
+  "aprobados": {
+    "placa-a": {
+      "fuente":"Ejemplo didáctico", "verificadoEl":"2025-01-01T00:00:00Z", "hasta":"2030-01-01T00:00:00Z",
+      "publicar":true, "atributos":{"tipo":"Fenólico","modelo":"RIV1","categoria":"Placas"},
+      "unidades":{"largo":"mm","ancho":"mm","espesor":"mm"},
+      "placaRectangular":true, "ladosIntercambiables":true, "alternativas":["placa-b"],
+      "venta":{
+        "fuente":"Tarifa ficticia", "verificadoEl":"2025-01-01T00:00:00Z", "hasta":"2030-01-01T00:00:00Z",
+        "publicarPrecio":true, "estimar":true, "moneda":"ARS", "minimo":1, "multiplo":1, "maximo":10000,
+        "iva":{"tipo":"INCLUIDO","tasaPb":2100}, "descuentoPb":0, "stockMaxMinutos":30, "umbralBajo":5,
+        "condiciones":"Condiciones ficticias para pruebas locales."
+      }
+    },
+    "placa-b": {
+      "fuente":"Ejemplo didáctico", "verificadoEl":"2025-01-01T00:00:00Z", "hasta":"2030-01-01T00:00:00Z",
+      "publicar":true, "atributos":{"tipo":"Fenólico","modelo":"RIV2","categoria":"Placas"},
+      "unidades":{"largo":"mm","ancho":"mm","espesor":"mm"},
+      "placaRectangular":true, "ladosIntercambiables":true,
+      "venta":{
+        "fuente":"Tarifa ficticia", "verificadoEl":"2025-01-01T00:00:00Z", "hasta":"2030-01-01T00:00:00Z",
+        "publicarPrecio":true, "estimar":true, "moneda":"ARS", "minimo":1, "multiplo":1, "maximo":10000,
+        "iva":{"tipo":"DESCONOCIDO"}, "descuentoPb":0, "stockMaxMinutos":30,
+        "condiciones":"Condiciones ficticias para pruebas locales."
+      }
+    }
+  },
+  "politicas": {}
+}
