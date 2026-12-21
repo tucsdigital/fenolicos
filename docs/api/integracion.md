@@ -1,6 +1,6 @@
 # API pública de catálogo v1
 
-Swagger UI: `/api/docs` · Especificación JSON para importar en Postman: `/api/docs/openapi`.
+Portal de integración: `/api/docs` · Especificación JSON para importar en Postman: `/api/docs/openapi`.
 Se admiten consultas desde otros orígenes sin credenciales. No hay escrituras ni reservas de stock.
 
 ## Consultar y cotizar

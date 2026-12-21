@@ -87,4 +87,12 @@ test("OpenAPI cubre las 12 rutas", async () => {
   const spec = await especificacion().json();
   assert.equal(Object.keys(spec.paths).length, 12);
   assert.equal(spec.servers[0].url, "/api/v1");
+  for (const path of Object.values(spec.paths)) {
+    const [op] = Object.values(path as Record<string, { responses: typeof spec.responses }>);
+    assert.ok(op.responses["200"].content["application/json"].example.data);
+  }
+  const cotizar = spec.paths["/cotizaciones"].post;
+  const response = await post(cotizar.requestBody.content["application/json"].example.items);
+  const ejemplo = cotizar.responses["200"].content["application/json"].example;
+  assert.deepEqual((await response.json()).data.resumen, ejemplo.data.resumen);
 });

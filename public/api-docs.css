@@ -1,0 +1,76 @@
+:root{--ink:#1b302b;--pine:#175c49;--line:#dedfd8;--dim:#56645e;--rust:#92452a;--paper:#f9f9f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+code,pre,textarea,.route strong,nav small{font:13px/1.65 Consolas,monospace}
+header{background:#122f29;color:#fff}
+.bar,.layout{max-width:1500px;margin:auto;padding:0 4vw}
+.bar,.brand,.host,.panelhead,.route,nav a{display:flex;align-items:center;gap:12px}
+.bar,.host{justify-content:space-between}
+.bar{height:72px}
+.brand{font:bold 22px Georgia,serif;letter-spacing:-.5px}
+.brand svg{color:#e8b683}
+.download{font-size:13px;border:1px solid #78918a;padding:6px 14px;border-radius:5px}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:4vw}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:38px 18px 28px 0;border-right:1px solid var(--line)}
+aside label,h3{font-weight:650;font-size:16px}
+input,select,textarea{background:white;display:block;width:100%;border:1px solid #c7cec9;border-radius:5px;padding:7px 10px;margin-top:6px;font-size:14px}
+:focus-visible{outline:2px solid #ae602a;outline-offset:3px}
+aside input{margin-top:14px}
+.eyebrow,nav h3{font:700 11px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--rust)}
+nav h3{margin:24px 8px 6px}
+nav a{font-size:13px;gap:7px;border-radius:5px;padding:7px 8px}
+nav a:hover,nav a[aria-current]{background:#e1ece5;color:#0c513d}
+nav a[aria-current]{font-weight:650}
+nav small{color:var(--pine);font-size:10px;font-weight:bold;min-width:25px}
+nav small.post{color:var(--rust)}
+main{min-width:0;padding-bottom:80px}
+.intro{padding:44px 0 26px}
+h1,h2{font:normal clamp(34px,4vw,58px)/1.09 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:36px}
+p{color:var(--dim);max-width:78ch;margin:12px 0 18px}
+.intro p{font-size:18px}
+.facts,.host,small{font-size:13px;color:var(--dim)}
+.facts b{margin:0 8px;color:var(--rust)}
+.host{padding:13px 0;border-block:1px solid var(--line);flex-wrap:wrap}
+.host code{color:var(--pine);overflow-wrap:anywhere}
+article{padding-top:32px;scroll-margin:16px;outline:none}
+.route{margin:18px 0;overflow-wrap:anywhere}
+.route strong,#run{background:var(--pine);color:white;padding:3px 10px;border-radius:4px;font-weight:600}
+.route strong.post{background:var(--rust)}
+.route code{font-size:15px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3vw;align-items:start;margin-top:28px}
+h3{margin:0 0 15px}
+#fields label{display:block;margin-bottom:14px}
+#fields code{font-weight:bold}
+#fields small{display:block;margin:2px 0}
+#sample-note{font-size:14px}
+#sample-note a{color:var(--pine);text-decoration:underline}
+#fields details summary{margin-bottom:12px}
+textarea{min-height:330px;resize:vertical}
+#run{border:none;padding:11px 20px;margin:6px 0 20px}
+#run:disabled{opacity:.65}
+details{border-top:1px solid var(--line);padding:15px 0;font-size:14px}
+summary,dt{font-weight:600}
+dd{margin:0 0 12px}
+.samples{min-width:0;position:sticky;top:16px}
+.panel{background:#122f29;color:#e0eee7;border-radius:8px;overflow:hidden;margin-bottom:14px}
+.panelhead{background:#20423a;padding:10px 16px;font-size:13px;flex-wrap:wrap}
+.panelhead span{margin-right:auto;color:#f3c799}
+.panelhead button{background:none;border:0;font-size:12px;padding:2px}
+.panelhead button:hover,.download:hover{text-decoration:underline}
+pre{margin:0;padding:18px;overflow:auto;max-height:46vh;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1050px){.columns{grid-template-columns:100%}.samples{position:static}.layout{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:720px){
+  .layout{display:flex;flex-direction:column;gap:0}
+  aside{height:auto;position:static;border:0;padding:16px 0 0}
+  aside label,nav h3,.download span{display:none}
+  aside input{margin:0}
+  nav{display:flex;overflow:auto;gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}
+  nav a{white-space:nowrap}
+  .brand{font-size:17px;gap:6px}.brand svg{width:24px}.download{padding:5px 8px}
+  .bar{height:58px}.intro{padding:24px 0 18px}.intro p{font-size:16px}
+  .host{gap:3px}.facts b{margin:0 3px}h2{font-size:30px}
+}
